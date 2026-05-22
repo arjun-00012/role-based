@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "3afa9038-f1bb-42d8-a7e6-8227d0030201",
+    });
+  });
+</script>
+</head>
+
+<body>
+    <h1>Login</h1>
+    {% if msg %}
+        <p style="color: red;">{{ msg }}</p>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+    <a href="{% url 'register' %}">Don't have an account? Register here</a>
+</body>
+</html>
